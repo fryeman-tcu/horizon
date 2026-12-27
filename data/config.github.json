@@ -1,14 +1,12 @@
 {
   "ai": {
-    "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "base_url": "https://api.deepseek.com",
-    "api_key_env": "DEEPSEEK_API_KEY",
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "api_key_env": "ANTHROPIC_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 1,
+    "throttle_sec": 0,
     "languages": [
-      "zh",
       "en"
     ],
     "analysis_concurrency": 5,
@@ -23,11 +21,15 @@
         "topic_dedup": true
       },
       "tech-blog": {
-        "threshold": 4.0,
+        "threshold": 6.0,
         "topic_dedup": false
       },
+      "finance-ops": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
       "finance-news": {
-        "threshold": 7.0,
+        "threshold": 7.5,
         "topic_dedup": true
       }
     }
@@ -35,31 +37,36 @@
   "sources": {
     "github": [
       {
-        "type": "user_events",
-        "username": "karpathy",
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "claude-code",
         "enabled": true,
+        "category": "ai-agents",
         "profile": "tech-news"
       },
       {
         "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
+        "owner": "anthropics",
+        "repo": "claude-agent-sdk-python",
         "enabled": true,
+        "category": "ai-agents",
         "profile": "tech-news"
       },
       {
         "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
+        "owner": "openai",
+        "repo": "codex",
         "enabled": true,
+        "category": "ai-agents",
         "profile": "tech-news"
       },
       {
         "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
+        "owner": "microsoft",
+        "repo": "semantic-link-labs",
         "enabled": true,
-        "profile": "tech-news"
+        "category": "data-bi",
+        "profile": "finance-ops"
       },
       {
         "type": "trending",
@@ -72,7 +79,12 @@
       "enabled": true,
       "fetch_top_stories": 30,
       "min_score": 150,
-      "profile": "tech-news"
+      "profile": [
+        "tech-news",
+        "tech-blog",
+        "finance-ops",
+        "finance-news"
+      ]
     },
     "rss": [
       {
@@ -83,20 +95,78 @@
         "profile": "tech-news"
       },
       {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
+        "name": "Latent Space",
+        "url": "https://www.latent.space/feed",
         "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
+        "category": "ai-agents",
+        "profile": [
+          "tech-news",
+          "tech-blog"
+        ]
+      },
+      {
+        "name": "CFO Dive",
+        "url": "https://www.cfodive.com/feeds/news/",
+        "enabled": true,
+        "category": "cfo-office",
+        "profile": [
+          "finance-ops",
+          "finance-news"
+        ],
         "content_extractor": "trafilatura"
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
+        "name": "Mostly Metrics",
+        "url": "https://www.mostlymetrics.com/feed",
         "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
+        "category": "fpa",
+        "profile": "finance-ops",
         "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Power BI Blog",
+        "url": "https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_pbiupdatesblog",
+        "enabled": true,
+        "category": "data-bi",
+        "profile": "finance-ops"
+      },
+      {
+        "name": "Microsoft Fabric Blog",
+        "url": "https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_fabricupdatesblogs",
+        "enabled": true,
+        "category": "data-bi",
+        "profile": "finance-ops"
+      },
+      {
+        "name": "SQLBI",
+        "url": "https://www.sqlbi.com/feed/",
+        "enabled": true,
+        "category": "data-bi",
+        "profile": [
+          "finance-ops",
+          "tech-blog"
+        ]
+      },
+      {
+        "name": "Real Python",
+        "url": "https://realpython.com/atom.xml",
+        "enabled": true,
+        "category": "python",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Google News: FP&A and AI",
+        "url": "https://news.google.com/rss/search?q=%22FP%26A%22+OR+%22financial+planning+and+analysis%22+OR+%22office+of+the+CFO%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+        "enabled": true,
+        "category": "fpa",
+        "profile": "finance-ops"
+      },
+      {
+        "name": "Google News: PE operating partners",
+        "url": "https://news.google.com/rss/search?q=%22operating+partner%22+OR+%22value+creation%22+%22private+equity%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+        "enabled": true,
+        "category": "pe-ops",
+        "profile": "finance-ops"
       },
       {
         "name": "CNBC Finance",
@@ -105,27 +175,22 @@
         "category": "finance",
         "profile": "finance-news",
         "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
       }
     ],
     "reddit": {
       "enabled": true,
       "subreddits": [
         {
-          "subreddit": "MachineLearning",
+          "subreddit": "ClaudeAI",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 150,
+          "profile": "tech-news"
+        },
+        {
+          "subreddit": "AI_Agents",
           "enabled": true,
           "sort": "hot",
           "time_filter": "day",
@@ -134,79 +199,84 @@
           "profile": "tech-news"
         },
         {
-          "subreddit": "LocalLLaMA",
+          "subreddit": "FPandA",
           "enabled": true,
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
+          "min_score": 20,
+          "profile": "finance-ops"
+        },
+        {
+          "subreddit": "PowerBI",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 40,
+          "profile": "finance-ops"
+        },
+        {
+          "subreddit": "MicrosoftFabric",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 20,
+          "profile": "finance-ops"
+        },
+        {
+          "subreddit": "private_equity",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 20,
+          "profile": "finance-ops"
         }
       ],
       "users": [],
       "fetch_comments": 10
-    },
-    "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 20,
     "profile_order": [
+      "finance-ops",
       "tech-news",
       "tech-blog",
       "finance-news"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
-  },
-  "webhook": {
-    "enabled": true,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+    "category_groups": {
+      "finance": {
+        "limit": 8,
+        "categories": [
+          "cfo-office",
+          "fpa",
+          "pe-ops",
+          "data-bi"
+        ]
+      },
+      "ai": {
+        "limit": 7,
+        "categories": [
+          "ai-agents",
+          "ai-tools",
+          "github-trending",
+          "python"
+        ]
+      },
+      "markets": {
+        "limit": 3,
+        "categories": [
+          "finance"
+        ]
       }
     },
-    "headers": ""
+    "default_group": "other",
+    "default_group_limit": 3
   }
 }
